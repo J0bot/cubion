@@ -39,7 +39,7 @@ GitHub shows every STL as a 3D model you can turn: click a capability.
 | ⊞ **snap together** | LEGO studs and Technic holes: prototypes are built with the bricks at hand. [Technic face](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-face-trous-technic.stl) |
 | ⬡ **grow** | any edge from 40 to 600 mm keeps the same 3 × 3 × 3 grid; plugions join cubions of different sizes. [plugion 192 to 128](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-plugion-192-128.stl) · [plugion 128 to 64](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-plugion-128-64.stl) |
 
-Every printable file: [](hardware/catalogue/README.md).
+Every printable file: [hardware/catalogue/](hardware/catalogue/README.md).
 
 ---
 
