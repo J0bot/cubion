@@ -26,6 +26,23 @@ still works with a cube made in 9077**.
 
 ---
 
+## What it can do (open each one in 3D)
+
+GitHub shows every STL as a 3D model you can turn: click a capability.
+
+| | |
+|---|---|
+| ◇ **clip on** | two bumps per edge align a face, forty magnets hold it; it comes off by hand. [armature](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-armature.stl) · [face](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-face-grille-3-plaque.stl) |
+| ✚ **change its face** | buttons, arcade buttons, knobs, encoders, sliders, a joystick, LEDs, USB-C or a jack; the face is generated as an STL. [bion face](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-face-bions.stl) |
+| ◉ **sound** | the speaker cubion: a speaker on one face, a port on another, its response simulated before printing (Thiele/Small). [speaker face](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-caisson-hp.stl) · [port face](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-caisson-event.stl) |
+| ◎ **roll** | a rolling face and a rolling base: the cubion becomes a small vehicle, driven from a keyboard or a gamepad. [rolling face](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-face-roulante.stl) |
+| ⊞ **snap together** | LEGO studs and Technic holes: prototypes are built with the bricks at hand. [Technic face](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-128mm-face-trous-technic.stl) |
+| ⬡ **grow** | any edge from 40 to 600 mm keeps the same 3 × 3 × 3 grid; plugions join cubions of different sizes. [plugion 192 to 128](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-plugion-192-128.stl) · [plugion 128 to 64](https://github.com/J0bot/cubion/blob/main/hardware/catalogue/cubion-chillout/cubion-plugion-128-64.stl) |
+
+Every printable file: [](hardware/catalogue/README.md).
+
+---
+
 ## Two doors
 
 ### ◇ [Atelier](docs/atelier/README.md): for who builds
