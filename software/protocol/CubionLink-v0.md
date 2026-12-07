@@ -1,7 +1,12 @@
-# CubionLink Protocol — v0 Specification DRAFT
+# CubionLink Protocol — v0 Specification DRAFT (revision v0.2, 2026-12-07)
 
 > The software protocol that runs over the CFC connector.  
 > This protocol CAN evolve — it just must stay backward compatible.
+
+**What changed in v0.2** (all backward compatible with v0): π depth = the year − 2000, with a common increment instant and the depth as a
+date (§ Magic number); a reference file of 9,080 digits of π; a `PI` packet carrying the digits beyond 16; the checksum algorithm and the
+packet type codes fixed; transports other than RS-485 (ESP-NOW, UDP, USB serial, BLE); the docking sequence after `HELLO`; a UID fallback
+for boards without an ID ROM; the depth always shown on a screen. CubionLink is the base layer of the **xion**: what happens between cubes.
 
 ---
 
@@ -24,6 +29,10 @@ CubionLink is the protocol by which cubes:
 [ Discovery Layer ]
 [ Physical: CFC TX/RX pins — RS-485 half-duplex per face ]
 ```
+
+**Transport-independent (v0.2):** RS-485 on the CFC faces is the reference physical layer, but the same packets run unchanged over any
+link that carries bytes: ESP-NOW (radio, ESP8266/ESP32), UDP on a LAN, USB serial, BLE. "Nothing in between": two cubes speak CubionLink
+directly, whatever carries it.
 
 **Why RS-485:** CubionLink requires a peer-to-peer bus with no master/slave hierarchy. I²C is fundamentally a master/slave protocol and is incompatible with Cubion's decentralized philosophy. RS-485 allows any node to initiate, handles multi-point, and is battle-tested for 40+ years. Each CFC face has its own independent RS-485 pair (TX/RX) — 6 independent buses per cube, one per face.
 
@@ -51,20 +60,78 @@ The magic constant is the first 16 significant digits of π, stored as a fixed 8
 MAGIC = 0x3141592653589793
 ```
 
-The `PI_DEPTH` field (1 byte) declares how many digits of π the sending cube verifies during handshake:
+The `PI_DEPTH` field (1 byte) declares how many digits of π the sending cube verifies during handshake.
+
+**One digit per year (v0.2 rule): `PI_DEPTH = year − 2000`.** In 2000 there were no digits; 2026 → 26; 2027 → 27; 9077 → 7,077.
 
 ```
-PI_DEPTH = 7  → verifies 3141592              (year 1)
-PI_DEPTH = 8  → verifies 31415926             (year 2)
-PI_DEPTH = 16 → verifies 3141592653589793     (full precision)
+PI_DEPTH = 26  → 2026: verifies 31415926535897932384626433
+PI_DEPTH = 27  → from 2027-01-01 00:00 (Europe/Zurich), every cube at the same instant
 ```
 
-**One digit per year.** Each annual CubionLink spec release increments the expected PI_DEPTH by 1. Two cubes negotiate down to the lowest common PI_DEPTH — a 2027 cube and a 2087 cube can still talk. The older cube is simply less precise.
+- **The same instant for every cube:** the increment happens on January 1st at 00:00, Europe/Zurich time (2026-12-31T23:00:00Z for 2027),
+  for all cubes at once.
+- **The depth is stored and dates the cube:** a cube keeps its depth in non-volatile memory and adds one digit **only if it crosses the
+  New Year powered on and time-synchronised** (NTP or any trusted clock). A cube that was off or forgotten keeps its number: a xerbot that
+  still says 27 in 2029 has been asleep since 2027. The digit count is the cube's age stamp. A firmware or spec update may bring it level.
+- **Its own clock:** each cube counts with its own clock (proper time). A cube that travels (acceleration, time dilation) drifts from the
+  Earth count, and the difference is meaningful: it measures the journey.
+- **Always visible:** a cube with a display always shows its current digit count (and the year); one without a display exposes it on its
+  status interface.
+- **Digits kept:** every implementation keeps at least 9,077 digits of π (enough until the year 9077). Reference: `pi-9080.txt` next to
+  this spec (9,080 digits, the leading 3 included, no decimal point; computed with Machin's and Chudnovsky's formulas, which agree).
+- **Beyond 16 digits:** the 8-byte `MAGIC` carries 16 digits. When the common depth exceeds 16, each side sends a `PI` packet (type
+  `0x04`) right after `HELLO`, carrying its depth (2 bytes, big-endian) and the digits 17 to `depth` in ASCII (as many as fit in one frame);
+  the receiver checks them up to the common depth. A wrong digit = no docking.
+- **The 1-byte field saturates at 255** (year 2255). The `PI` packet already carries the full depth on 2 bytes; a future protocol version
+  will widen the `HELLO` field.
+
+Two cubes negotiate down to the lowest common `PI_DEPTH` — a 2027 cube and a 2087 cube can still talk. The older cube is simply less
+precise. (The v0 draft table, "7 → year 1", is superseded by this rule; it was one digit per year too.)
 
 **Why π:**
 A constant that never changes. That exists independent of any human convention, any standard body, any company.
 Every cube that has ever existed, and every cube that will ever exist, opens its first message with π.
 The network converges toward infinite precision — exactly like π itself.
+
+### Checksum and length (v0.2)
+
+`CHECKSUM` = CRC-16/CCITT-FALSE (polynomial 0x1021, initial value 0xFFFF, no reflection, no final XOR) over the 35 bytes before it,
+big-endian. A `HELLO` is exactly 37 bytes; this is how it is told apart from the other packets, which all start with
+`[MAGIC][TYPE][TTL][SRC_UID][DST_UID]` (42 bytes of header).
+
+### Packet types (v0.2)
+
+| `TYPE` | packet | payload |
+|---|---|---|
+| — | `HELLO` | (its own format, 37 bytes) |
+| `0x02` | `HEARTBEAT` | none; every 100 ms |
+| `0x03` | `GOODBYE` | the UID that left (16 bytes) |
+| `0x04` | `PI` | depth (2 bytes) + digits 17… (ASCII) |
+| `0x10` | `RESOURCE_REQ` | see Layer 3 |
+| `0x11` / `0x12` | `RESOURCE_ACK` / `RESOURCE_NACK` | see Layer 3 |
+| `0x20` / `0x21` / `0x22` | `PWR_REQ` / `PWR_ACK` / `PWR_NACK` | see the power negotiation in `hardware/connector-spec/CFC-v0.1.md` |
+| `0x80`–`0xFF` | reserved for experiments | |
+
+A receiver ignores types it does not know (forward compatibility).
+
+### After HELLO: the docking sequence (v0.2)
+
+Two cubes dock in this order, always:
+
+0. **π** — `HELLO` (and `PI` beyond 16 digits) on both sides at once; down to the common depth. π is recognition and a link-quality check
+   (a single bit error breaks the sequence), **not** proof of identity.
+1. **Contact** — nothing strong is powered; the ID bus answers at 3.3 V.
+2. **Who are you** — each side gives its identity (the 128-bit UID, its public key, its size, the orientation read on the face) and proves
+   it with a signature (◇ ed25519). Until then, the UID is only an identifier (see UID Security).
+3. **Energy** — `PWR_REQ` / `PWR_ACK` / `PWR_NACK` (CFC v0.1), extended per pin group: what each side gives and takes (voltage, current). A pin group is powered only if
+   both sides agree and the orientation is right (never 24 V on a 3.3 V pin). Resettable fuse per group. Rule: do no harm.
+4. **The catalogue** — the 8-byte resource table, then the detailed list of every input and output: name, direction, type and unit, rate,
+   and its glyph. A light module announces "output, colour, 60 Hz"; a gyroscope "input, angular velocity, rad/s, 200 Hz".
+5. **The nexus** — who it belongs to, in which zone; then streams and commands start, with UID routing, the 100 ms heartbeat and
+   `GOODBYE`.
+
+A cube made of several cubes announces itself **as one** from the outside (its catalogue = the sum of its parts): the fractal zoom.
 
 ### Resource table (8 bytes, v0)
 ```
@@ -150,6 +217,9 @@ In a mesh, packets can loop indefinitely (A→B→C→A). CubionLink uses a **TT
 
 The ID bus uses a read-only ROM (e.g. DS28E07 or equivalent). UIDs are 128-bit and assigned at manufacture. Since the ROM is passive and readable, UIDs can technically be cloned.
 
+**UID without an ID ROM (v0.2):** a board with no DS28E07 (a development board, a radio-only cube) builds its UID from its network MAC
+(6 bytes) and its chip identifier (4 bytes), zero-padded, last byte = a family code. It is a weaker identifier, never a credential.
+
 **v0 position:** UIDs are identifiers, not authentication tokens. Do not use UID alone to grant trust or access. For security-sensitive applications, authentication must happen at a higher layer (e.g. challenge-response over the data channel).
 
 A future CFC version may include a cryptographic ID chip (e.g. ATECC608). This must remain backward compatible — a v0 cube without crypto must still be able to join a mesh, with the understanding that it is unverified.
@@ -199,3 +269,12 @@ When two cubes connect, they negotiate down to the lowest common version on each
 ---
 
 *CubionLink v0 — Cubion Project — MIT License*
+
+---
+
+## Implementations
+
+- **Reference firmware (v0.2), ESP8266 over ESP-NOW:** `HELLO` with π, the `PI` packet, depth from the clock with the New Year rule,
+  heartbeat and `GOODBYE`, the depth on an I²C OLED. Built with PlatformIO (the ESP8266 has no maintained Rust toolchain).
+- **Rust (planned):** `clp` (the protocol, `no_std`) and `coeur` (a minimal node), shared by microcontrollers (ESP32-C3, RP2040, SAMD21),
+  Linux boards, PCs, the browser (WebAssembly) and phones.
