@@ -5,7 +5,7 @@
 A **cubion** is a cube of N × 16 mm that holds one thing (a computer, a sensor, a battery, a screen, a drawer) and connects to any other
 cubion through its faces and corners. When two cubions touch, they open their first message with π, say who they are, agree on energy, and
 share what they can do: no cables, no central hub, no configuration. The standard is open (MIT) and built so that **a cube made in 2027
-still works with a cube made in 2127**.
+still works with a cube made in 9077**.
 
 ---
 
