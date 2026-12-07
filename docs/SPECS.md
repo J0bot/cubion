@@ -202,6 +202,9 @@ These are not decided. Proposals welcome as issues (see below).
 
 ## Maintaining the standard
 
+**The easiest way to work on the standard: find RS-7 at the MakeLab or at the Chill Out** (HEIG-VD, Yverdon-les-Bains). Bring a cube,
+a question or a print; the rest of this section is for when you can't.
+
 ### What a maintainer protects
 
 Before merging anything, check it against the **Must never break** lists above. The test is simple: take a cube built to the previous
