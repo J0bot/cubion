@@ -39,7 +39,7 @@ If your proposal requires a cube from 2027 to stop working, it gets rejected. Al
 
 Before submitting any cube design, verify:
 
-- [ ] Face dimensions exactly 50×50mm
+- [ ] Size on the N × 16 mm grid, with a 16 mm bion corner at each corner ([`specs/SIZES.md`](specs/SIZES.md))
 - [ ] Connector area exactly 30×30mm centered
 - [ ] GND pins at 4 corners (mandatory)
 - [ ] PWR at 5V primary

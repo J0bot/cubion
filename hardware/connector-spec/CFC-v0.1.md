@@ -7,6 +7,11 @@
 
 ## Status: DRAFT: open for community input before ratification
 
+> **Note (2026-12):** the 50 × 50 mm prototype face is superseded by the size rule, a cubion is N × 16 mm
+> ([`docs/specs/SIZES.md`](../../docs/specs/SIZES.md)); the face of the 16 mm grid is described by the bion standard
+> ([`docs/specs/BION-STANDARD.md`](../../docs/specs/BION-STANDARD.md)). The rest of this draft (pins, power negotiation, versioning) still
+> applies. Index of all standards: [`docs/SPECS.md`](../../docs/SPECS.md).
+
 ---
 
 ## 1. Mechanical

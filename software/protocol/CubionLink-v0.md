@@ -104,14 +104,14 @@ big-endian. A `HELLO` is exactly 37 bytes; this is how it is told apart from the
 
 | `TYPE` | packet | payload |
 |---|---|---|
-|: | `HELLO` | (its own format, 37 bytes) |
+| (none) | `HELLO` | (its own format, 37 bytes) |
 | `0x02` | `HEARTBEAT` | none; every 100 ms |
 | `0x03` | `GOODBYE` | the UID that left (16 bytes) |
 | `0x04` | `PI` | depth (2 bytes) + digits 17… (ASCII) |
 | `0x10` | `RESOURCE_REQ` | see Layer 3 |
 | `0x11` / `0x12` | `RESOURCE_ACK` / `RESOURCE_NACK` | see Layer 3 |
 | `0x20` / `0x21` / `0x22` | `PWR_REQ` / `PWR_ACK` / `PWR_NACK` | see the power negotiation in `hardware/connector-spec/CFC-v0.1.md` |
-| `0x80`–`0xFF` | reserved for experiments | |
+| `0x80` to `0xFF` | reserved for experiments | |
 
 A receiver ignores types it does not know (forward compatibility).
 
