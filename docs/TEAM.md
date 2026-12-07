@@ -1,4 +1,4 @@
-# Cubion — Équipe & Contribution
+# Cubion: Équipe & Contribution
 
 Cubion est 100% open source, 100% bénévole.
 Pas de hiérarchie. Pas de salaire. Pas de bullshit.
@@ -8,7 +8,7 @@ Juste des gens qui veulent construire quelque chose d'open source qui durera des
 
 ## Structure actuelle
 
-### José (j0bot) — Fondateur & Architecte Vision
+### José (j0bot): Fondateur & Architecte Vision
 - Roadmap long terme
 - Design de l'écosystème cube
 - Miniaturisation et form factors

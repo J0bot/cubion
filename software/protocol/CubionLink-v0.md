@@ -1,7 +1,7 @@
-# CubionLink Protocol — v0 Specification DRAFT (revision v0.2, 2026-12-07)
+# CubionLink Protocol: v0 Specification DRAFT (revision v0.2, 2026-12-07)
 
 > The software protocol that runs over the CFC connector.  
-> This protocol CAN evolve — it just must stay backward compatible.
+> This protocol CAN evolve: it just must stay backward compatible.
 
 **What changed in v0.2** (all backward compatible with v0): π depth = the year − 2000, with a common increment instant and the depth as a
 date (§ Magic number); a reference file of 9,080 digits of π; a `PI` packet carrying the digits beyond 16; the checksum algorithm and the
@@ -27,14 +27,14 @@ CubionLink is the protocol by which cubes:
 [ Resource Sharing Layer ]
 [ Routing Layer ]
 [ Discovery Layer ]
-[ Physical: CFC TX/RX pins — RS-485 half-duplex per face ]
+[ Physical: CFC TX/RX pins, RS-485 half-duplex per face ]
 ```
 
 **Transport-independent (v0.2):** RS-485 on the CFC faces is the reference physical layer, but the same packets run unchanged over any
 link that carries bytes: ESP-NOW (radio, ESP8266/ESP32), UDP on a LAN, USB serial, BLE. "Nothing in between": two cubes speak CubionLink
 directly, whatever carries it.
 
-**Why RS-485:** CubionLink requires a peer-to-peer bus with no master/slave hierarchy. I²C is fundamentally a master/slave protocol and is incompatible with Cubion's decentralized philosophy. RS-485 allows any node to initiate, handles multi-point, and is battle-tested for 40+ years. Each CFC face has its own independent RS-485 pair (TX/RX) — 6 independent buses per cube, one per face.
+**Why RS-485:** CubionLink requires a peer-to-peer bus with no master/slave hierarchy. I²C is fundamentally a master/slave protocol and is incompatible with Cubion's decentralized philosophy. RS-485 allows any node to initiate, handles multi-point, and is battle-tested for 40+ years. Each CFC face has its own independent RS-485 pair (TX/RX): 6 independent buses per cube, one per face.
 
 ---
 
@@ -53,7 +53,7 @@ When a new face connection is detected (voltage on ID pins):
 [MAGIC: 0x3141592653589793] [PI_DEPTH: 1 byte] [CFC_VERSION: 1 byte] [PROTOCOL_VERSION: 1 byte] [UID: 16 bytes] [RESOURCES: 8 bytes] [CHECKSUM: 2 bytes]
 ```
 
-### Magic number — π
+### Magic number: π
 
 The magic constant is the first 16 significant digits of π, stored as a fixed 8-byte field:
 ```
@@ -86,13 +86,13 @@ PI_DEPTH = 27  → from 2027-01-01 00:00 (Europe/Zurich), every cube at the same
 - **The 1-byte field saturates at 255** (year 2255). The `PI` packet already carries the full depth on 2 bytes; a future protocol version
   will widen the `HELLO` field.
 
-Two cubes negotiate down to the lowest common `PI_DEPTH` — a 2027 cube and a 2087 cube can still talk. The older cube is simply less
+Two cubes negotiate down to the lowest common `PI_DEPTH`, a 2027 cube and a 2087 cube can still talk. The older cube is simply less
 precise. (The v0 draft table, "7 → year 1", is superseded by this rule; it was one digit per year too.)
 
 **Why π:**
 A constant that never changes. That exists independent of any human convention, any standard body, any company.
 Every cube that has ever existed, and every cube that will ever exist, opens its first message with π.
-The network converges toward infinite precision — exactly like π itself.
+The network converges toward infinite precision, exactly like π itself.
 
 ### Checksum and length (v0.2)
 
@@ -104,7 +104,7 @@ big-endian. A `HELLO` is exactly 37 bytes; this is how it is told apart from the
 
 | `TYPE` | packet | payload |
 |---|---|---|
-| — | `HELLO` | (its own format, 37 bytes) |
+|: | `HELLO` | (its own format, 37 bytes) |
 | `0x02` | `HEARTBEAT` | none; every 100 ms |
 | `0x03` | `GOODBYE` | the UID that left (16 bytes) |
 | `0x04` | `PI` | depth (2 bytes) + digits 17… (ASCII) |
@@ -119,16 +119,16 @@ A receiver ignores types it does not know (forward compatibility).
 
 Two cubes dock in this order, always:
 
-0. **π** — `HELLO` (and `PI` beyond 16 digits) on both sides at once; down to the common depth. π is recognition and a link-quality check
+0. **π**: `HELLO` (and `PI` beyond 16 digits) on both sides at once; down to the common depth. π is recognition and a link-quality check
    (a single bit error breaks the sequence), **not** proof of identity.
-1. **Contact** — nothing strong is powered; the ID bus answers at 3.3 V.
-2. **Who are you** — each side gives its identity (the 128-bit UID, its public key, its size, the orientation read on the face) and proves
+1. **Contact**: nothing strong is powered; the ID bus answers at 3.3 V.
+2. **Who are you**: each side gives its identity (the 128-bit UID, its public key, its size, the orientation read on the face) and proves
    it with a signature (◇ ed25519). Until then, the UID is only an identifier (see UID Security).
-3. **Energy** — `PWR_REQ` / `PWR_ACK` / `PWR_NACK` (CFC v0.1), extended per pin group: what each side gives and takes (voltage, current). A pin group is powered only if
+3. **Energy**: `PWR_REQ` / `PWR_ACK` / `PWR_NACK` (CFC v0.1), extended per pin group: what each side gives and takes (voltage, current). A pin group is powered only if
    both sides agree and the orientation is right (never 24 V on a 3.3 V pin). Resettable fuse per group. Rule: do no harm.
-4. **The catalogue** — the 8-byte resource table, then the detailed list of every input and output: name, direction, type and unit, rate,
+4. **The catalogue**: the 8-byte resource table, then the detailed list of every input and output: name, direction, type and unit, rate,
    and its glyph. A light module announces "output, colour, 60 Hz"; a gyroscope "input, angular velocity, rad/s, 200 Hz".
-5. **The nexus** — who it belongs to, in which zone; then streams and commands start, with UID routing, the 100 ms heartbeat and
+5. **The nexus**: who it belongs to, in which zone; then streams and commands start, with UID routing, the 100 ms heartbeat and
    `GOODBYE`.
 
 A cube made of several cubes announces itself **as one** from the outside (its catalogue = the sum of its parts): the fractal zoom.
@@ -153,7 +153,7 @@ Each cube maintains a **face routing table**: for each of its 6 faces, what UIDs
 
 Packets include destination UID. Each cube forwards to the face whose routing table contains the destination.
 
-This is intentionally simple — no central router, no configuration.
+This is intentionally simple, no central router, no configuration.
 
 ---
 
@@ -169,11 +169,11 @@ The owning cube accepts or rejects.
 ```
 
 ### Resource types (v0)
-- `0x01` — RAM (amount in KB)
-- `0x02` — CPU time (amount in % × 10)
-- `0x03` — Storage (amount in KB)
-- `0x04` — GPU (reserved)
-- `0xFF` — Power (amount in mA)
+- `0x01`: RAM (amount in KB)
+- `0x02`: CPU time (amount in % × 10)
+- `0x03`: Storage (amount in KB)
+- `0x04`: GPU (reserved)
+- `0xFF`: Power (amount in mA)
 
 ---
 
@@ -186,8 +186,8 @@ Two cases:
 2. Neighbors propagate `GOODBYE` through the mesh
 3. Claimed resources released, routing tables updated
 
-**Abrupt disconnection** (cable pulled, power loss — the common case):
-The disconnected cube **cannot** send anything — it has no power. Instead:
+**Abrupt disconnection** (cable pulled, power loss: the common case):
+The disconnected cube **cannot** send anything, it has no power. Instead:
 1. Each neighbor detects signal loss on that face (timeout: 500ms of no heartbeat)
 2. The neighbor that detects the loss originates `GOODBYE [lost_UID]` on all its other faces
 3. Mesh propagates and recovers
@@ -222,7 +222,7 @@ The ID bus uses a read-only ROM (e.g. DS28E07 or equivalent). UIDs are 128-bit a
 
 **v0 position:** UIDs are identifiers, not authentication tokens. Do not use UID alone to grant trust or access. For security-sensitive applications, authentication must happen at a higher layer (e.g. challenge-response over the data channel).
 
-A future CFC version may include a cryptographic ID chip (e.g. ATECC608). This must remain backward compatible — a v0 cube without crypto must still be able to join a mesh, with the understanding that it is unverified.
+A future CFC version may include a cryptographic ID chip (e.g. ATECC608). This must remain backward compatible, a v0 cube without crypto must still be able to join a mesh, with the understanding that it is unverified.
 
 ---
 
@@ -232,9 +232,9 @@ A cube connected on multiple faces may receive conflicting resource requests sim
 
 **Rule:** first valid `RESOURCE_REQ` received wins. The cube processes requests in arrival order per face. If total requested exceeds available, the cube responds `RESOURCE_NACK [AVAILABLE_AMOUNT]` with what's left.
 
-Requesting cubes must handle `NACK` gracefully — retry with lower amount or find another cube.
+Requesting cubes must handle `NACK` gracefully, retry with lower amount or find another cube.
 
-No global arbitration layer exists. This is intentional — decentralized, no single point of failure.
+No global arbitration layer exists. This is intentional, decentralized, no single point of failure.
 
 ---
 
@@ -242,10 +242,10 @@ No global arbitration layer exists. This is intentional — decentralized, no si
 
 | Event | Timeout |
 |-------|---------|
-| HELLO response | 200ms — if no response, face is considered unconnected |
+| HELLO response | 200ms: if no response, face is considered unconnected |
 | Heartbeat interval | 100ms |
 | Abrupt disconnect detection | 500ms (5 missed heartbeats) |
-| RESOURCE_REQ response | 100ms — if no response, treat as NACK |
+| RESOURCE_REQ response | 100ms: if no response, treat as NACK |
 | Power negotiation response | 50ms |
 
 ---
@@ -268,7 +268,7 @@ When two cubes connect, they negotiate down to the lowest common version on each
 
 ---
 
-*CubionLink v0 — Cubion Project — MIT License*
+*CubionLink v0, Cubion Project, MIT License*
 
 ---
 

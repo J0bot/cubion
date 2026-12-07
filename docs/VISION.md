@@ -1,4 +1,4 @@
-# Cubion — Vision Complète de l'Écosystème
+# Cubion: Vision Complète de l'Écosystème
 
 > Ce document est la vision long terme. Pas un cahier des charges.
 > Certaines choses ici seront réalisées dans 5 ans. D'autres dans 500 ans.
@@ -18,40 +18,40 @@ Le mesh existe tant que les cubes sont ensemble. Il disparaît proprement quand 
 ## Catalogue de cubes
 
 ### Computing
-- **Cube CPU** — processeur + RAM + stockage minimal. Le cube de base.
-- **Cube GPU** — accélération graphique et compute parallèle
-- **Cube RAM** — mémoire supplémentaire partagée sur le mesh
-- **Cube Stockage** — SSD/NVMe dédié, exposé comme ressource réseau
-- **Cube FPGA** — logique reconfigurable pour cas d'usage spécialisés
-- **Cube Quantique** *(futur lointain)* — nœud de computing quantique dans le mesh classique
+- **Cube CPU**: processeur + RAM + stockage minimal. Le cube de base.
+- **Cube GPU**: accélération graphique et compute parallèle
+- **Cube RAM**: mémoire supplémentaire partagée sur le mesh
+- **Cube Stockage**: SSD/NVMe dédié, exposé comme ressource réseau
+- **Cube FPGA**: logique reconfigurable pour cas d'usage spécialisés
+- **Cube Quantique** *(futur lointain)*: nœud de computing quantique dans le mesh classique
 
 ### Interface
-- **Cube Écran** — un cube = un tile. Plusieurs cubes écran = écran de n'importe quelle taille et forme
-- **Cube Caméra** — capture vidéo/photo
-- **Cube Micro** — entrée audio
-- **Cube Speaker** — sortie audio, peut former un système multi-point avec plusieurs cubes
+- **Cube Écran**: un cube = un tile. Plusieurs cubes écran = écran de n'importe quelle taille et forme
+- **Cube Caméra**: capture vidéo/photo
+- **Cube Micro**: entrée audio
+- **Cube Speaker**: sortie audio, peut former un système multi-point avec plusieurs cubes
 - **Cube Clavier** / **Cube Trackpad**
-- **Cube LED** — feedback visuel, état du mesh, notifications
+- **Cube LED**: feedback visuel, état du mesh, notifications
 
 ### Connectivité
-- **Cube WiFi** — accès réseau sans fil
-- **Cube Bluetooth** — périphériques BT
-- **Cube RJ45** — Ethernet filaire
-- **Cube USB-A / USB-C** — connexion périphériques legacy
-- **Cube HDMI / DisplayPort** — output vidéo vers écrans externes
-- **Cube GPIO** — pour makers, capteurs, robots
-- **Cube NFC / RFID** — paiement, identification
-- **Cube SDR** *(pour les fous)* — radio définie par logiciel
+- **Cube WiFi**: accès réseau sans fil
+- **Cube Bluetooth**: périphériques BT
+- **Cube RJ45**: Ethernet filaire
+- **Cube USB-A / USB-C**: connexion périphériques legacy
+- **Cube HDMI / DisplayPort**: output vidéo vers écrans externes
+- **Cube GPIO**: pour makers, capteurs, robots
+- **Cube NFC / RFID**: paiement, identification
+- **Cube SDR** *(pour les fous)*: radio définie par logiciel
 
 ### Énergie
-- **Cube Batterie** — batterie lithium dédiée, alimente tout le mesh via CFC
-- **Cube Secteur** — prise murale → CFC, charge tout le mesh depuis un seul point
-- **Cube Solaire** — panneau solaire intégré, recharge passive
-- **Cube Clock** — horloge atomique de référence. Synchronise tout le mesh. Jamais éteint.
-- **Cube Atomique** *(futur)* — source d'énergie longue durée. Chaque cube toujours légèrement alimenté.
+- **Cube Batterie**: batterie lithium dédiée, alimente tout le mesh via CFC
+- **Cube Secteur**: prise murale → CFC, charge tout le mesh depuis un seul point
+- **Cube Solaire**: panneau solaire intégré, recharge passive
+- **Cube Clock**: horloge atomique de référence. Synchronise tout le mesh. Jamais éteint.
+- **Cube Atomique** *(futur)*: source d'énergie longue durée. Chaque cube toujours légèrement alimenté.
 
 ### Personnel
-- **Cubion Personnel** — ton cube identitaire. Clé GPG physique. Tes données chiffrées. Toujours sur toi.
+- **Cubion Personnel**: ton cube identitaire. Clé GPG physique. Tes données chiffrées. Toujours sur toi.
   - Format : collier, bracelet, accroché à une coque
   - Pose-le sur n'importe quel mesh Cubion → tu t'authentifies, tes ressources sont disponibles
   - Retire-le → tout se ferme proprement
@@ -69,17 +69,17 @@ Le mesh voit le port comme une ressource : "USB3.0 x2 disponible sur CubeUID:0x4
 La coque ne compute rien. Elle tient les cubes en place dans une forme utile.
 N'importe qui peut designer une coque. Open source aussi.
 
-- **Coque Téléphone** — 6-8 cubes. Écran + CPU + batterie + caméra + connectivité = smartphone.
-- **Coque Laptop** — ~20 cubes. Clavier intégré + cubes libres configurables.
-- **Coque PC Bureau** — de 10 à 1000 cubes selon les besoins.
-- **Coque Serveur** — racks de cubes pour infrastructure.
-- **Coque Wearable** — collier, bracelet, vêtement avec poches cube.
-- **Coque Véhicule** — cubes moteur, roues, capteurs = robot ou véhicule.
+- **Coque Téléphone**: 6-8 cubes. Écran + CPU + batterie + caméra + connectivité = smartphone.
+- **Coque Laptop**: ~20 cubes. Clavier intégré + cubes libres configurables.
+- **Coque PC Bureau**: de 10 à 1000 cubes selon les besoins.
+- **Coque Serveur**: racks de cubes pour infrastructure.
+- **Coque Wearable**: collier, bracelet, vêtement avec poches cube.
+- **Coque Véhicule**: cubes moteur, roues, capteurs = robot ou véhicule.
 
 ### Fabrication
 - L'enclos est imprimable en 3D chez soi.
-- Le connecteur CFC est la seule pièce critique — commandable séparément.
-- Les PCB internes sont open source — fabriquables via JLCPCB, PCBWay, etc.
+- Le connecteur CFC est la seule pièce critique: commandable séparément.
+- Les PCB internes sont open source: fabriquables via JLCPCB, PCBWay, etc.
 - Résultat : quelqu'un avec une imprimante 3D et ~50 CHF peut faire son premier cube.
 
 ---
@@ -96,7 +96,7 @@ L'énergie circule de face en face. Le cube qui a le plus de jus partage avec se
 
 ---
 
-## Sécurité — le pilier le plus important
+## Sécurité: le pilier le plus important
 
 > Ton cube personnel = ta clé. Si tu l'as, tu peux tout déchiffrer. Si tu ne l'as pas, personne ne peut.
 
@@ -104,7 +104,7 @@ L'énergie circule de face en face. Le cube qui a le plus de jus partage avec se
 - Chaque cube a un identifiant cryptographique unique (pas juste un UID ROM).
 - Le Cubion Personnel contient la clé GPG maître de l'utilisateur.
 - Les données qui transitent entre cubes sont chiffrées par défaut.
-- Standard de sécurité conçu pour être **upgradeable sans casser la compat** — les algorithmes vieillissent, le mécanisme de négociation reste.
+- Standard de sécurité conçu pour être **upgradeable sans casser la compat**: les algorithmes vieillissent, le mécanisme de négociation reste.
 - Objectif : un standard de sécurité viable pour les 1000-2000 prochaines années.
 
 **Ce que ça signifie concrètement :**
@@ -118,7 +118,7 @@ L'énergie circule de face en face. Le cube qui a le plus de jus partage avec se
 
 Pas de centre. Chaque personne est son propre centre.
 
-Les groupes de cubes partagés (famille, entreprise, coloc) sont possibles — mais opt-in explicite.
+Les groupes de cubes partagés (famille, entreprise, coloc) sont possibles, mais opt-in explicite.
 La valeur par défaut est : **tes cubes t'appartiennent, à toi seul.**
 
 ---
@@ -134,7 +134,7 @@ La valeur par défaut est : **tes cubes t'appartiennent, à toi seul.**
 | Gen N *(futur)* | miniaturisation infinie | Adaptateurs compat | Ce qu'on ne peut pas encore imaginer |
 
 Chaque génération est compatible avec la précédente via adaptateur.
-La miniaturisation concerne l'intérieur et le form factor — jamais le standard de connexion.
+La miniaturisation concerne l'intérieur et le form factor, jamais le standard de connexion.
 
 ---
 
@@ -144,7 +144,7 @@ La miniaturisation concerne l'intérieur et le form factor — jamais le standar
 
 Quand tu connectes deux cubes → ils apparaissent comme des nœuds liés dans RepoVerse.
 Quand tu déconnectes un cube → il disparaît du graph. Proprement.
-Le réseau social n'est pas une abstraction — c'est la topologie physique de tes cubes.
+Le réseau social n'est pas une abstraction, c'est la topologie physique de tes cubes.
 
 Ton identité RepoVerse = ton Cubion Personnel.
 Ton espace RepoVerse = ton cluster de cubes.

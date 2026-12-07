@@ -1,11 +1,11 @@
-# Cubion Face Connector (CFC) — Specification v0.1 DRAFT
+# Cubion Face Connector (CFC): Specification v0.1 DRAFT
 
 > This document defines the physical and electrical interface between Cubion cubes.  
 > Once ratified as v1.0, the connector pinout and mechanical dimensions are **permanently frozen**.
 
 ---
 
-## Status: DRAFT — open for community input before ratification
+## Status: DRAFT: open for community input before ratification
 
 ---
 
@@ -16,10 +16,10 @@
 | Face size | 50 × 50 mm (prototype) |
 | Connector area | 30 × 30 mm centered on face |
 | Attachment | Magnetic (N52 neodymium, 4 corners) |
-| Orientation | Symmetric — any rotation works (0°, 90°, 180°, 270°) |
+| Orientation | Symmetric: any rotation works (0°, 90°, 180°, 270°) |
 | Mating cycles | ≥ 10,000 |
 
-The connector must be **rotationally symmetric** — a cube can be connected in any of 4 rotations on any face and it must work identically.
+The connector must be **rotationally symmetric**, a cube can be connected in any of 4 rotations on any face and it must work identically.
 
 ---
 
@@ -35,18 +35,18 @@ The connector must be **rotationally symmetric** — a cube can be connected in 
 
 | Pin type | Count | Description |
 |----------|-------|-------------|
-| GND | 4 | Ground — one per corner |
-| PWR | 8 | Power rail — bidirectional, any cube can source |
+| GND | 4 | Ground: one per corner |
+| PWR | 8 | Power rail: bidirectional, any cube can source |
 | DAT | 4 | High-speed differential pairs (2 pairs = 1 full-duplex lane) |
 | TX | 2 | CubionLink serial transmit |
 | RX | 2 | CubionLink serial receive |
-| ID | 4 | Cube identification bus — read-only ROM |
+| ID | 4 | Cube identification bus: read-only ROM |
 | GND (center) | 1 | Center ground reference |
 | **Total** | **25** | |
 
-**Rotation invariance:** The grid is 4-fold rotationally symmetric. At 0° and 180°, TX→TX and RX→RX. At 90° and 270°, TX and RX swap — this is handled in firmware by the discovery handshake, which detects and corrects polarity automatically. Both cubes attempt to transmit simultaneously on `HELLO`; whichever receives a valid signal on RX knows its orientation and adjusts.
+**Rotation invariance:** The grid is 4-fold rotationally symmetric. At 0° and 180°, TX→TX and RX→RX. At 90° and 270°, TX and RX swap: this is handled in firmware by the discovery handshake, which detects and corrects polarity automatically. Both cubes attempt to transmit simultaneously on `HELLO`; whichever receives a valid signal on RX knows its orientation and adjusts.
 
-**DAT pairs:** Each pair is a differential line (D+/D−). Protocol over DAT is defined in future CFC versions. In v0, DAT pins are reserved — do not connect internally, do not drive.
+**DAT pairs:** Each pair is a differential line (D+/D−). Protocol over DAT is defined in future CFC versions. In v0, DAT pins are reserved: do not connect internally, do not drive.
 
 ---
 
@@ -73,7 +73,7 @@ A cube that does not support 12V must respond `PWR_NACK`. A v0 cube receiving an
 
 ### ESD and hot-plug
 
-All signal pins must tolerate hot-plug events. GND pins have no special physical priority on a flat connector — ESD protection on signal pins handles transients during connection.
+All signal pins must tolerate hot-plug events. GND pins have no special physical priority on a flat connector, ESD protection on signal pins handles transients during connection.
 
 ---
 
@@ -84,7 +84,7 @@ Full spec: [`software/protocol/CubionLink-v0.md`](../../software/protocol/Cubion
 ### Discovery
 1. Cube powers on → broadcasts ID on all connected faces
 2. Neighbor receives ID → responds with own ID + resource table
-3. Mesh forms automatically — no central authority
+3. Mesh forms automatically: no central authority
 
 ### Resource sharing
 - Each cube exposes: CPU cores, RAM, storage, GPU, sensors
@@ -104,15 +104,15 @@ Full spec: [`software/protocol/CubionLink-v0.md`](../../software/protocol/Cubion
 - The 30×30mm connector area center position
 - The 4-corner GND pin positions
 - The PWR rail default voltage (5V)
-- The ID bus — a 2027 cube must always be identifiable by a 2127 cube
+- The ID bus: a 2027 cube must always be identifiable by a 2127 cube
 
-Everything else (data protocol speed, additional pins in reserved areas, power negotiation extensions) can evolve — as long as the above is preserved.
+Everything else (data protocol speed, additional pins in reserved areas, power negotiation extensions) can evolve, as long as the above is preserved.
 
 ### On miniaturization
 
-Internal components of a cube can be miniaturized freely — smaller PCBs, denser chips, less power consumption. The 50×50mm face is about the **interface**, not the internals.
+Internal components of a cube can be miniaturized freely, smaller PCBs, denser chips, less power consumption. The 50×50mm face is about the **interface**, not the internals.
 
-For physically smaller cubes (e.g. a future 20×20mm cube), a separate **CFC Mini** spec must be defined with its own frozen dimensions. CFC Mini cubes must include a backward-compatible mode or a passive adapter to connect with CFC Standard cubes, potentially with reduced bandwidth. Reduced bandwidth is acceptable — broken compatibility is not.
+For physically smaller cubes (e.g. a future 20×20mm cube), a separate **CFC Mini** spec must be defined with its own frozen dimensions. CFC Mini cubes must include a backward-compatible mode or a passive adapter to connect with CFC Standard cubes, potentially with reduced bandwidth. Reduced bandwidth is acceptable, broken compatibility is not.
 
 ---
 
@@ -135,4 +135,4 @@ The outer ring of each face (50×50 minus 30×30) is reserved for:
 
 ---
 
-*CFC Specification — Cubion Project — MIT License*
+*CFC Specification, Cubion Project, MIT License*

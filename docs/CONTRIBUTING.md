@@ -4,7 +4,7 @@
 
 **Never propose a change that breaks backward compatibility with existing cubes.**
 
-If your proposal requires a cube from 2027 to stop working — it gets rejected. Always.
+If your proposal requires a cube from 2027 to stop working, it gets rejected. Always.
 
 ---
 
@@ -21,7 +21,7 @@ If your proposal requires a cube from 2027 to stop working — it gets rejected.
 - SDK improvements
 - New cube types (examples)
 - Documentation
-- Protocol extensions (additive only — never breaking)
+- Protocol extensions (additive only: never breaking)
 
 ---
 
@@ -30,7 +30,7 @@ If your proposal requires a cube from 2027 to stop working — it gets rejected.
 1. Fork the repo
 2. Create `examples/your-cube-name/`
 3. Include: schematic, BOM, firmware, photos
-4. Open a PR — community reviews for CFC compliance
+4. Open a PR: community reviews for CFC compliance
 5. Merged → part of the official cube library
 
 ---
